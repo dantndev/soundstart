@@ -1,0 +1,103 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:SpliceLocal.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:controls="using:SpliceLocal.Controls"
+        xmlns:local="using:SpliceLocal.Converters"
+        mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="700"
+        x:Class="SpliceLocal.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="SpliceLocal"
+        TransparencyLevelHint="AcrylicBlur"
+        Background="#121212"
+        DragDrop.AllowDrop="True">
+
+    <Grid ColumnDefinitions="250,*" RowDefinitions="*">
+
+        <!-- Sidebar -->
+        <Border Grid.Column="0" Background="#1A1A1A" BorderBrush="#333333" BorderThickness="0,0,1,0">
+            <StackPanel Spacing="5" Margin="10,20,10,0">
+                <TextBlock Text="LIBRARY" FontWeight="Bold" Foreground="#666666" Margin="10,0,0,10" FontSize="12"/>
+
+                <Button Classes="SidebarBtn" Content="All Samples" Command="{Binding LoadSamplesAsync}"/>
+                <Button Classes="SidebarBtn" Content="Favorites" />
+                <Button Classes="SidebarBtn" Content="Recent" />
+
+                <Separator Background="#333333" Height="1" Margin="0,10"/>
+
+                <TextBlock Text="COLLECTIONS" FontWeight="Bold" Foreground="#666666" Margin="10,0,0,10" FontSize="12"/>
+                <!-- Here we would list libraries dynamically -->
+            </StackPanel>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto">
+
+            <!-- Top Bar -->
+            <Grid Grid.Row="0" Height="60" Background="#121212" ColumnDefinitions="Auto,*,Auto">
+                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0">
+                     <TextBox Classes="Search" Width="300" Watermark="Search sounds..." Text="{Binding SearchQuery}"/>
+                 </StackPanel>
+
+                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0" Spacing="10">
+                     <Button Content="Scan Folder" Command="{Binding ScanFolderAsync}" CommandParameter="/home/jules/Samples" />
+                 </StackPanel>
+            </Grid>
+
+            <!-- Sample List -->
+            <DataGrid Grid.Row="1" ItemsSource="{Binding Samples}" SelectedItem="{Binding SelectedSample}"
+                      Background="Transparent" RowBackground="Transparent"
+                      HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                      HorizontalGridLinesBrush="#222222" BorderThickness="0"
+                      PointerPressed="OnDataGridPointerPressed"
+                      PointerMoved="OnDataGridPointerMoved"
+                      PointerReleased="OnDataGridPointerReleased">
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn Width="50">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Background="Transparent" Padding="5" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).PlaySampleAsync}" CommandParameter="{Binding}">
+                                   <PathIcon Data="{StaticResource play_icon}" Foreground="White" Width="10" Height="10"/>
+                                </Button>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTextColumn Header="NAME" Binding="{Binding FileName}" Width="*"/>
+                    <DataGridTextColumn Header="KEY" Binding="{Binding Key}" Width="80"/>
+                    <DataGridTextColumn Header="BPM" Binding="{Binding Bpm}" Width="60"/>
+                    <DataGridTextColumn Header="CATEGORY" Binding="{Binding Category}" Width="100"/>
+                    <DataGridTextColumn Header="TIME" Binding="{Binding DisplayDuration}" Width="80"/>
+
+                    <DataGridTemplateColumn Width="50">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Background="Transparent" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).ToggleFavoriteAsync}" CommandParameter="{Binding}">
+                                   <PathIcon Data="{Binding IsFavorite, Converter={StaticResource FavIconConverter}}" Width="15" Height="15"/>
+                                </Button>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <!-- Player Footer -->
+            <Border Grid.Row="2" Height="100" Background="#181818" BorderBrush="#333333" BorderThickness="0,1,0,0">
+                 <Grid RowDefinitions="*,Auto" Background="Transparent">
+                     <controls:WaveformControl Grid.Row="0" Margin="10" WaveformData="{Binding CurrentWaveform}" Height="60"/>
+                     <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,5">
+                          <TextBlock Text="{Binding SelectedSample.FileName}" Foreground="#CCCCCC" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                          <TextBlock Text="{Binding StatusMessage}" VerticalAlignment="Center" Foreground="#666666" FontSize="10"/>
+                     </StackPanel>
+                 </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+
+    <Window.Resources>
+        <StreamGeometry x:Key="play_icon">M 0 0 L 12 6 L 0 12 Z</StreamGeometry>
+        <local:FavIconConverter x:Key="FavIconConverter" />
+    </Window.Resources>
+</Window>

@@ -1,0 +1,86 @@
+using Avalonia.Controls;
+using Avalonia;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using SpliceLocal.ViewModels;
+using SpliceLocal.Models;
+using System.IO;
+using System.Linq;
+using System;
+
+namespace SpliceLocal.Views
+{
+    public partial class MainWindow : Window
+    {
+        public MainWindow()
+        {
+            InitializeComponent();
+            AddHandler(DragDrop.DropEvent, Drop);
+        }
+
+        // private void InitializeComponent()
+        // {
+        //     AvaloniaXamlLoader.Load(this);
+        // }
+
+        private async void Drop(object sender, DragEventArgs e)
+        {
+            if (e.Data.Contains(DataFormats.Files))
+            {
+                var files = e.Data.GetFiles();
+                var vm = DataContext as MainWindowViewModel;
+                if (vm != null && files != null)
+                {
+                    foreach (var file in files)
+                    {
+                        var path = file.Path.LocalPath;
+                        if (Directory.Exists(path))
+                        {
+                            await vm.ScanFolderAsync(path);
+                        }
+                    }
+                }
+            }
+        }
+
+        private Point _dragStartPoint;
+        private bool _isDragging;
+
+        private void OnDataGridPointerPressed(object sender, PointerPressedEventArgs e)
+        {
+             _dragStartPoint = e.GetPosition(this);
+             _isDragging = false;
+        }
+
+        private async void OnDataGridPointerMoved(object sender, PointerEventArgs e)
+        {
+            if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
+
+            var currentPoint = e.GetPosition(this);
+            var diff = _dragStartPoint - currentPoint;
+
+            if (!_isDragging && (Math.Abs(diff.X) > 3 || Math.Abs(diff.Y) > 3))
+            {
+                _isDragging = true;
+
+                var grid = sender as DataGrid;
+                // Find the sample under the mouse if possible, or just use selected
+                // Ideally we hit test, but for now SelectedItem is close enough if row selection logic works
+                if (grid?.SelectedItem is Sample sample)
+                {
+                    var dragData = new DataObject();
+                    dragData.Set(DataFormats.Files, new[] { sample.FilePath });
+
+                    await DragDrop.DoDragDrop(e, dragData, DragDropEffects.Copy);
+                }
+
+                _isDragging = false;
+            }
+        }
+
+        private void OnDataGridPointerReleased(object sender, PointerReleasedEventArgs e)
+        {
+            _isDragging = false;
+        }
+    }
+}

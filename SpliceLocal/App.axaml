@@ -1,0 +1,45 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SpliceLocal.App"
+             xmlns:local="using:SpliceLocal"
+             RequestedThemeVariant="Dark">
+             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+    <Application.DataTemplates>
+        <local:ViewLocator/>
+    </Application.DataTemplates>
+
+    <Application.Styles>
+        <FluentTheme />
+        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
+
+        <!-- Custom Styles -->
+        <Style Selector="Window">
+            <Setter Property="Background" Value="#121212"/>
+            <Setter Property="FontFamily" Value="Segoe UI, San Francisco, Helvetica Neue, Helvetica, Arial, sans-serif"/>
+        </Style>
+
+        <Style Selector="Button.SidebarBtn">
+             <Setter Property="Background" Value="Transparent"/>
+             <Setter Property="Foreground" Value="#AAAAAA"/>
+             <Setter Property="HorizontalAlignment" Value="Stretch"/>
+             <Setter Property="HorizontalContentAlignment" Value="Left"/>
+             <Setter Property="Padding" Value="10,8"/>
+             <Setter Property="BorderThickness" Value="0"/>
+             <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <Style Selector="Button.SidebarBtn:pointerover /template/ ContentPresenter">
+             <Setter Property="Background" Value="#2A2A2A"/>
+             <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <Style Selector="TextBox.Search">
+             <Setter Property="Background" Value="#1E1E1E"/>
+             <Setter Property="BorderThickness" Value="0"/>
+             <Setter Property="CornerRadius" Value="4"/>
+             <Setter Property="Padding" Value="10,6"/>
+             <Setter Property="Foreground" Value="White"/>
+        </Style>
+    </Application.Styles>
+</Application>
