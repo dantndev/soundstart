@@ -1,0 +1,135 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:SpliceLocal"
+             x:Class="SpliceLocal.App"
+             RequestedThemeVariant="Dark">
+
+    <Application.DataTemplates>
+        <local:ViewLocator/>
+    </Application.DataTemplates>
+
+    <Application.Styles>
+        <FluentTheme />
+        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
+
+        <!-- Modern ScrollViewer -->
+        <Style Selector="ScrollBar">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Width" Value="8"/>
+        </Style>
+        <Style Selector="ScrollBar /template/ Thumb">
+            <Setter Property="Background" Value="#333"/>
+            <Setter Property="CornerRadius" Value="4"/>
+        </Style>
+        <Style Selector="ScrollBar /template/ Thumb:pointerover">
+            <Setter Property="Background" Value="#555"/>
+        </Style>
+
+        <!-- Sidebar Button Style -->
+        <Style Selector="Button.SidebarBtn">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#9CA3AF"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+        </Style>
+
+        <Style Selector="Button.SidebarBtn:pointerover">
+            <Setter Property="Background" Value="#1A1A1A"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <Style Selector="Button.SidebarBtn.Active">
+            <Setter Property="Background" Value="#222"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <!-- Accent indicator logic if desired -->
+        </Style>
+
+        <Style Selector="Button.SidebarBtn.Active /template/ ContentPresenter">
+             <Setter Property="Background" Value="#222"/>
+        </Style>
+
+        <!-- Tag Filter Button -->
+        <Style Selector="Button.Tag">
+            <Setter Property="Background" Value="#1F1F1F"/>
+            <Setter Property="Foreground" Value="#9CA3AF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#333"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Padding" Value="12,5"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style Selector="Button.Tag:pointerover">
+             <Setter Property="Background" Value="#2A2A2A"/>
+             <Setter Property="Foreground" Value="White"/>
+             <Setter Property="BorderBrush" Value="#444"/>
+        </Style>
+        <Style Selector="Button.Tag.Active">
+             <Setter Property="Background" Value="#2D55FF"/>
+             <Setter Property="Foreground" Value="White"/>
+             <Setter Property="BorderBrush" Value="#2D55FF"/>
+        </Style>
+        <Style Selector="Button.Tag.Active:pointerover">
+             <Setter Property="Background" Value="#1E40D6"/>
+        </Style>
+
+        <!-- Search Box -->
+        <Style Selector="TextBox.Search">
+            <Setter Property="Background" Value="#161616"/>
+            <Setter Property="BorderBrush" Value="#333"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="CaretBrush" Value="#2D55FF"/>
+        </Style>
+        <Style Selector="TextBox.Search:focus">
+            <Setter Property="BorderBrush" Value="#2D55FF"/>
+            <Setter Property="Background" Value="#000"/>
+        </Style>
+
+        <!-- DataGrid Styles -->
+        <Style Selector="DataGridColumnHeader">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#6B7280" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontSize" Value="10" />
+            <Setter Property="Padding" Value="10,0" />
+            <Setter Property="SeparatorBrush" Value="Transparent" />
+        </Style>
+
+        <Style Selector="DataGridRow">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#D1D5DB"/>
+        </Style>
+        <Style Selector="DataGridRow:pointerover">
+            <Setter Property="Background" Value="#161616"/>
+        </Style>
+        <Style Selector="DataGridRow:selected">
+            <Setter Property="Background" Value="#1F1F1F"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="DataGridCell">
+             <Setter Property="Rectangle.StrokeThickness" Value="0"/>
+        </Style>
+
+        <!-- Primary Button -->
+        <Style Selector="Button.Primary">
+            <Setter Property="Background" Value="#2D55FF"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Padding" Value="15,8"/>
+        </Style>
+        <Style Selector="Button.Primary:pointerover">
+            <Setter Property="Background" Value="#1E40D6"/>
+        </Style>
+
+    </Application.Styles>
+</Application>
